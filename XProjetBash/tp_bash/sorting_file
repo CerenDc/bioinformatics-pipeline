@@ -1,0 +1,66 @@
+#
+# Created by Saccharomyces Genome Database (http://www.yeastgenome.org/)
+# Features from the 16 nuclear chromosomes labeled chrI to chrXVI,
+# Please send comments and suggestions to sgd-helpdesk@lists.stanford.edu
+# SGD is funded as a National Human Genome Research Institute Biomedical Informatics Resource from
+# Saccharomyces cerevisiae S288C genome (version=R64-3-1)
+# Weekly updates of this file are available for download from:
+# https://downloads.yeastgenome.org/latest/saccharomyces_cerevisiae.gff.gz
+# plus the mitochondrial genome labeled chrmt.
+# the U. S. National Institutes of Health to Stanford University.
+#!assembly R64-3-1
+#!data-source SGD
+#!date-produced 2021-04-27 10:49:32
+#!refseq-version GCF_000146045.2
+##gff-version 3
+chrI
+chrII
+chrIII
+chrIV
+chrIX
+chrV
+chrVI
+chrVII
+chrVIII
+chrX
+chrXI
+chrXII
+chrXIII
+chrXIV
+chrXV
+chrXVI
+chrmt
+      7 #
+      1 # Created by Saccharomyces Genome Database (http://www.yeastgenome.org/)
+      1 # Features from the 16 nuclear chromosomes labeled chrI to chrXVI,
+      1 # Please send comments and suggestions to sgd-helpdesk@lists.stanford.edu
+      1 # SGD is funded as a National Human Genome Research Institute Biomedical Informatics Resource from
+      1 # Saccharomyces cerevisiae S288C genome (version=R64-3-1)
+      1 # Weekly updates of this file are available for download from:
+      1 # https://downloads.yeastgenome.org/latest/saccharomyces_cerevisiae.gff.gz
+      1 # plus the mitochondrial genome labeled chrmt.
+      1 # the U. S. National Institutes of Health to Stanford University.
+      1 #!assembly R64-3-1
+      1 #!data-source SGD
+      1 #!date-produced 2021-04-27 10:49:32
+      1 #!refseq-version GCF_000146045.2
+      1 ##gff-version 3
+    506 chrI
+   1917 chrII
+    854 chrIII
+   3515 chrIV
+   1021 chrIX
+   1430 chrV
+    648 chrVI
+   2561 chrVII
+   1353 chrVIII
+   1703 chrX
+   1453 chrXI
+   2502 chrXII
+   2189 chrXIII
+   1822 chrXIV
+   2479 chrXV
+   2192 chrXVI
+    241 chrmt
+7276
+7276

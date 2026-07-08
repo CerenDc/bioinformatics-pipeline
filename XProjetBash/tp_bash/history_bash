@@ -1,0 +1,122 @@
+    1  ls
+    2  ls/data
+    3  ls data
+    4  ls /data
+    5  ls /home
+    6  apt update
+    7  apt install -y unminimize man
+    8  unminimize
+    9  ls -a
+   10  ls -l
+   11  ls -1
+   12  ls -lt
+   13  ls -larth
+   14  ls
+   15  ls data
+   16  ls /data
+   17  cd /data
+   18  ls -larth
+   19  ls ..
+   20  pwd
+   21  q
+   22  cd ..
+   23  pwd
+   24  ls ~
+   25  cd ~
+   26  echo $HOME
+   27  whoami
+   28  cd /data
+   29  mkdir analyses 
+   30  ls 
+   31  rm analyses 
+   32  man rm
+   33  /r
+   34  -r
+   35  -R
+   36  --recursive
+   37  q
+   38  -r analyses
+   39  q
+   40  man rm
+   41  rm r-analyses/
+   42  ls
+   43  rm -r analyses/
+   44  mkdir readme
+   45  cat readme
+   46  echo "miaou" >readme
+   47  cat readme
+   48  cat readme *
+   49  1;2c1;2c1;2c1;2c1;2c1;2c1;2c1;2c1;2cqq
+   50  cat readme
+   51  echo "miaou" >readme
+   52  echo "Hello" >readme
+   53  cat readme
+   54  echo "Hello" >readme
+   55  ls
+   56  ls readme/
+   57  rm -d readme/
+   58  ls
+   59  >readme
+   60  echo "Hello" >readme
+   61  echo "Hello again" >readme
+   62  cat readme
+   63  echo "Hello again" >>readme
+   64  cat readme
+   65  echo "Miaou" >>readme
+   66  cat readme
+   67  touch readme
+   68  cat readme
+   69  >readme
+   70  echo "bash script" >>readme
+   71  cat readme
+   72  echo "31/01/2025" >>readme
+   73  cat readme
+   74  ls
+   75  mkdir tp_bash 
+   76  rm -r readme/
+   77  rm -r readme
+   78  ls
+   79  cd /data
+   80  ls
+   81  mv saccharomyces_cerevisiae_R64-3-1_20210421.gff.gz tp_bash
+   82  ls /tp_bash
+   83  cd /tp_bash
+   84  ls tp_bash/
+   85  cd tp_bash/
+   86  ls
+   87  ms
+   88  ls
+   89  gunzip saccharomyces_cerevisiae_R64-3-1_20210421.gff.gz.
+   90  ls
+   91  gunzip saccharomyces_cerevisiae_R64-3-1_20210421.gff.gz.
+   92  gunzip saccharomyces_cerevisiae_R64-3-1_20210421.gff.gz
+   93  ls
+   94  head saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+   95  head -n 2 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+   96  head tail saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+   97  head tail -n 10  saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+   98  head  saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+   99  more saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  100  man tail
+  101  -n -NUM-1 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  102  -NUM1 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  103  --lines2 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  104  tail -num +22 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  105  tail -n +22 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  106  Head sc  >>readme
+  107  cd tp_bash
+  108  head 
+  109  ls
+  110  head saccharomyces_cerevisiae_R64-3-1_20210421.gff >>readme
+  111* root@9b66475545e9:/data/tp_bash# tail -n +22 saccharomyces_cerevisiae_R64-3-1_20210421.gff|lhead -ln 1
+  112  Tail -n +22 saccharomyces_cerevisiae_R64-3-1_20210421.gff| head -n1 
+  113* Tail -n +22 saccharomyces_cerevisiae_R64-3-1_20210421.gff  head -n1 
+  114  history
+  115  history >>history_bash
+  116  ls
+  117  cut -f 1 
+  118  cut -f 1 saccharomyces_cerevisiae_R64-3-1_20210421.gff 
+  119  cut -f 1 saccharomyces_cerevisiae_R64-3-1_20210421.gff | tail -n +22 | head 
+  120  ls
+  121  history >>history_bash
+  122  history >history_bash
