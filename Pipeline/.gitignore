@@ -1,0 +1,49 @@
+# macOS / editors
+.DS_Store
+._*
+*.swp
+*.tmp
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Bioinformatics large inputs and outputs
+data/raw/**
+data/processed/**
+results/**
+tools/**
+
+# Keep project structure visible on GitHub
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!results/.gitkeep
+!results/alignment/
+!results/alignment/.gitkeep
+!results/qc/
+!results/qc/.gitkeep
+!results/qc/fastqc/
+!results/qc/fastqc/.gitkeep
+!results/qc/multiqc/
+!results/qc/multiqc/.gitkeep
+!tools/.gitkeep
+
+# Alignment and index formats
+*.sam
+*.bam
+*.bai
+*.bt2
+*.bt2l
+*.fai
+
+# Compressed sequencing files
+*.fastq.gz
+*.fq.gz
+
+# External archives/binaries
+*.zip
+*.jar
+
+# External reference documents
+docs/references/*.pdf
