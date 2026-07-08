@@ -26,6 +26,38 @@ SAM_OUT="${ALIGNMENT_DIR}/${SAMPLE_ID}.sam"
 BAM_OUT="${ALIGNMENT_DIR}/${SAMPLE_ID}.bam"
 SORTED_BAM="${ALIGNMENT_DIR}/${SAMPLE_ID}.sorted.bam"
 
+require_file() {
+  local path="$1"
+  local label="$2"
+
+  if [[ ! -f "${path}" ]]; then
+    echo "Error: ${label} not found: ${path}" >&2
+    exit 1
+  fi
+}
+
+require_command() {
+  local command_name="$1"
+
+  if ! command -v "${command_name}" >/dev/null 2>&1; then
+    echo "Error: required command not found: ${command_name}" >&2
+    echo "Activate the Conda environment with: conda activate mapping-pipeline" >&2
+    exit 1
+  fi
+}
+
+require_file "${READ1}" "Read 1 FASTQ"
+require_file "${READ2}" "Read 2 FASTQ"
+require_file "${REFERENCE}" "Reference FASTA"
+require_file "${ADAPTERS}" "Adapter file"
+
+require_command fastqc
+require_command trimmomatic
+require_command bowtie2-build
+require_command bowtie2
+require_command samtools
+require_command multiqc
+
 echo "[1/6] FastQC on raw reads"
 fastqc -t "${THREADS}" -o "${FASTQC_DIR}" "${READ1}" "${READ2}"
 

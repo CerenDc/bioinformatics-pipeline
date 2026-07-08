@@ -1,21 +1,22 @@
-# Structure du dépôt
+# Project Structure
 
-Ce dépôt sépare clairement les éléments à publier et les éléments à régénérer localement.
+This repository separates versioned project assets from files that should be regenerated locally.
 
-## Versionné par Git
+## Versioned
 
-- `README.md` : présentation du projet et instructions.
-- `environment.yml` : environnement logiciel reproductible.
-- `scripts/` : scripts du pipeline.
-- `config/` : fichiers de configuration légers.
-- `data/reference/` : petite référence FASTA utile à la reproductibilité.
-- `docs/` : documentation et références.
+- `README.md`: project overview, installation, usage, and reproducibility notes.
+- `environment.yml`: pinned Conda environment for the pipeline tools.
+- `scripts/`: executable pipeline scripts.
+- `config/`: lightweight configuration files, including adapter sequences.
+- `data/reference/`: small reference FASTA used by the mapping workflow.
+- `docs/`: supporting documentation.
+- `.github/workflows/`: continuous-integration checks.
 
-## Non versionné par Git
+## Not Versioned
 
-- `data/raw/` : reads bruts FASTQ.
-- `data/processed/` : reads filtrés/nettoyés.
-- `results/` : rapports QC, alignements, index et fichiers générés.
-- `tools/` : outils téléchargés localement.
+- `data/raw/`: local raw FASTQ files.
+- `data/processed/`: trimmed FASTQ outputs.
+- `results/`: FastQC reports, MultiQC reports, Bowtie2 indexes, and alignment files.
+- `tools/`: locally downloaded external tools or archives, when needed outside Conda.
 
-Cette séparation évite de publier des fichiers lourds tout en gardant le pipeline compréhensible et réutilisable.
+This layout keeps the repository lightweight while preserving the code, configuration, and documentation required to reproduce the pipeline.

@@ -1,18 +1,20 @@
-# Données
+# Data
 
-## Echantillon
+## Sample
 
-Les fichiers présents localement utilisent l'identifiant `SRR957824`.
+The default local file names use the sample identifier `SRR957824`.
 
-Avant publication, il est recommandé d'ajouter ici :
+For a fully reproducible public release, document the input read source before running the pipeline, including:
 
-- la base de données source, par exemple SRA, ENA ou NCBI ;
-- le lien vers la fiche de l'échantillon ;
-- l'organisme ou la souche étudiée ;
-- le type de séquençage ;
-- la date de téléchargement ;
-- la commande utilisée pour télécharger ou sous-échantillonner les reads.
+- source database, such as SRA, ENA, or NCBI;
+- public accession or sample record URL;
+- organism or strain, when available from the source record;
+- sequencing strategy and layout;
+- download date;
+- command used to download or subsample the reads.
 
-## Politique Git
+## Git Policy
 
-Les données FASTQ, SAM, BAM, BAI et les index Bowtie2 ne sont pas versionnés. Ils doivent être régénérés avec `scripts/run_pipeline.sh` ou récupérés depuis leur source publique.
+Raw FASTQ files, processed FASTQ files, SAM/BAM/BAI alignment files, Bowtie2 indexes, and quality-control reports are not versioned. They should be regenerated with `scripts/run_pipeline.sh` or retrieved from their documented public source.
+
+The reference FASTA in `data/reference/` is versioned because it is small and defines the mapping target used by the pipeline.

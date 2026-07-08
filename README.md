@@ -1,75 +1,95 @@
-# Pipeline de mapping de reads Illumina sur pO157 Sakai
+# Illumina Read Mapping Pipeline for pO157 Sakai
 
-Ce dépôt contient une organisation reproductible pour un pipeline de contrôle qualité, nettoyage et alignement de reads Illumina paired-end sur la référence plasmidique `pO157_Sakai`.
+This repository contains a reproducible bioinformatics pipeline for quality control, read trimming, and paired-end Illumina read alignment against the `pO157_Sakai` plasmid reference.
 
-Le projet a été structuré pour être publié sur GitHub : le code, la configuration et la documentation sont versionnés, tandis que les fichiers volumineux générés localement (`FASTQ`, `SAM`, `BAM`, index Bowtie2, rapports de sortie) sont exclus du suivi Git.
+The project is organized for a professional GitHub portfolio: source code, configuration, documentation, and the small reference FASTA are versioned, while raw reads, intermediate files, reports, alignments, indexes, and downloaded tool binaries are regenerated locally and excluded from Git.
 
-## Objectifs
+## Objectives
 
-- Contrôler la qualité des reads avec FastQC.
-- Nettoyer les reads avec Trimmomatic.
-- Construire l'index Bowtie2 de la référence.
-- Aligner les reads nettoyés sur `pO157_Sakai`.
-- Convertir, trier et indexer les alignements avec Samtools.
-- Générer un rapport global avec MultiQC.
-
-## Architecture du projet
-
-```text
-.
-├── config/                 # Adaptateurs et paramètres de configuration
-├── data/
-│   ├── raw/                # FASTQ bruts, non versionnés
-│   ├── processed/          # FASTQ nettoyés, non versionnés
-│   └── reference/          # Génome/référence versionnable si de petite taille
-├── docs/                   # Documentation du projet
-├── results/                # Résultats générés, non versionnés
-│   ├── alignment/
-│   └── qc/
-├── scripts/                # Scripts reproductibles
-├── tools/                  # Outils externes locaux, non versionnés
-└── environment.yml         # Environnement Conda
-```
+- Assess raw and cleaned read quality with FastQC.
+- Trim paired-end reads with Trimmomatic.
+- Build a Bowtie2 index for the `pO157_Sakai` reference.
+- Align cleaned reads to the reference with Bowtie2.
+- Convert, sort, and index alignments with Samtools.
+- Summarize quality-control outputs with MultiQC.
 
 ## Installation
 
-Avec Conda ou Mamba :
+Install the required tools with Conda or Mamba:
 
 ```bash
 conda env create -f environment.yml
 conda activate mapping-pipeline
 ```
 
-## Utilisation
+The environment installs FastQC, MultiQC, Trimmomatic, Bowtie2, and Samtools from Bioconda/Conda-Forge.
 
-Placez les reads paired-end dans `data/raw/`, puis lancez :
+## Input Data
+
+The pipeline expects paired-end FASTQ files in `data/raw/`. By default, it looks for:
+
+- `data/raw/SRR957824_500K_R1.fastq.gz`
+- `data/raw/SRR957824_500K_R2.fastq.gz`
+
+Raw FASTQ files are not included in this repository because they can be large. See [docs/DATA.md](docs/DATA.md) for the data policy and reproducibility notes.
+
+## Usage
+
+Run the full pipeline from the repository root:
 
 ```bash
 bash scripts/run_pipeline.sh
 ```
 
-Le script utilise par défaut :
+Default inputs and configuration:
 
-- `data/raw/SRR957824_500K_R1.fastq.gz`
-- `data/raw/SRR957824_500K_R2.fastq.gz`
-- `data/reference/pO157_Sakai.fasta`
-- `config/adaptors.txt`
+- Sample ID: `SRR957824`
+- Reads: `data/raw/SRR957824_500K_R1.fastq.gz` and `data/raw/SRR957824_500K_R2.fastq.gz`
+- Reference: `data/reference/pO157_Sakai.fasta`
+- Adapter file: `config/adaptors.txt`
+- Threads: `4`
 
-Les sorties sont générées dans :
-
-- `data/processed/` pour les reads nettoyés
-- `results/alignment/` pour les alignements
-- `results/qc/` pour les rapports FastQC et MultiQC
-
-## Publier sur GitHub
-
-Après avoir créé un dépôt vide sur GitHub, associez-le à ce projet local :
+You can override these defaults with environment variables:
 
 ```bash
-git remote add origin git@github.com:VOTRE-UTILISATEUR/NOM-DU-REPO.git
-git push -u origin main
+SAMPLE_ID=MY_SAMPLE \
+READ1=data/raw/MY_SAMPLE_R1.fastq.gz \
+READ2=data/raw/MY_SAMPLE_R2.fastq.gz \
+THREADS=8 \
+bash scripts/run_pipeline.sh
 ```
 
-## Remarque sur les données
+## Outputs
 
-Les fichiers de données brutes et les résultats d'alignement peuvent être volumineux. Ils ne sont donc pas suivis par Git. Pour rendre l'analyse entièrement reproductible, indiquez dans la documentation l'origine des données, par exemple l'identifiant SRA, ENA ou NCBI utilisé.
+Generated files are written to ignored output directories:
+
+- `data/processed/`: trimmed paired and unpaired FASTQ files
+- `results/qc/fastqc/`: FastQC reports
+- `results/qc/multiqc/`: MultiQC report and supporting data
+- `results/alignment/`: Bowtie2 index, SAM/BAM files, sorted BAM, and BAI index
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/      # CI checks for shell script syntax
+├── config/                 # Lightweight pipeline configuration
+├── data/
+│   ├── raw/                # Local raw FASTQ files, ignored by Git
+│   ├── processed/          # Trimmed FASTQ outputs, ignored by Git
+│   └── reference/          # Versioned reference FASTA
+├── docs/                   # Project documentation
+├── results/                # Generated outputs, ignored by Git
+├── scripts/                # Reproducible pipeline scripts
+└── environment.yml         # Conda environment definition
+```
+
+See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for more detail.
+
+## Reproducibility Notes
+
+- Tool versions are pinned in `environment.yml`.
+- Raw reads and generated outputs are intentionally excluded from Git.
+- The small reference FASTA is versioned to keep the mapping target explicit.
+- To reproduce a run, record the public accession or download command for the FASTQ files in `docs/DATA.md`.
+- The pipeline uses paths derived from the repository root, so it can be run from any working directory.
